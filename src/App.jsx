@@ -6,6 +6,8 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import EditSim from "./pages/EditSim.jsx";
 import { Toaster } from "react-hot-toast";
 import Layout from "./components/Layout.jsx";
+import Login from "./pages/Login.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
 function App() {
   return (
     <div
@@ -14,7 +16,13 @@ function App() {
       <Toaster />
 
       <BrowserRouter>
-        <Layout>
+      <Routes>
+        <Route path="/login" element={<Login />}/>
+        <Route path="/forgot-password" element={<ForgotPassword />}/>
+
+        <Route path="/*" element={
+
+          <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/add-sim" element={<AddSim />} />
@@ -22,6 +30,8 @@ function App() {
             <Route path="/sim-edit/:id" element={<EditSim />} />
           </Routes>
         </Layout>
+        }/>
+      </Routes>
       </BrowserRouter>
     </div>
   );
