@@ -1,0 +1,15 @@
+.settings-card {
+        border-top: 3px solid var(--brand-accent);
+        border-radius: 12px;
+}
+
+.settings-tabs .nav-link {
+        cursor: pointer;
+        color: #64748b;
+}
+
+.settings-tabs .nav-link.active {
+        color: var(--brand-primary);
+        font-weight: 600;
+        border-bottom-color: var(--brand-accent);
+}

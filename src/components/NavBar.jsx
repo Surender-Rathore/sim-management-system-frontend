@@ -1,13 +1,19 @@
 import { Navbar, NavbarToggler, Collapse, Nav, NavItem, NavbarBrand } from "reactstrap";
-import { useState } from "react";
-import { NavLink as ReactNavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { NavLink as ReactNavLink, useLocation } from "react-router-dom";
 import { BRAND } from './../config/brand';
+import UserMenu from "./UserMenu";
 
 export default function NavBar() {
   const [isOpen, setIsOpen] = useState(false);
 
   const closeNav = () => setIsOpen(false);
 
+  const location = useLocation();
+
+  useEffect(()=>{
+    setIsOpen(false);
+  },[location.key])
   return (
     <Navbar
       expand="md"
@@ -36,6 +42,9 @@ export default function NavBar() {
               Add SIM
             </ReactNavLink>
           </NavItem>
+        </Nav>
+        <Nav navbar>
+          <UserMenu />
         </Nav>
       </Collapse>
     </Navbar>
